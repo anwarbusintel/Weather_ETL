@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_weather_daily
+    columns:
+      - name: weather_date
+        tests:
+          - not_null
+      - name: city_name
+        tests:
+          - not_null
+  - name: dim_location
+    columns:
+      - name: location_id
+        tests:
+          - not_null
+          - unique
+  - name: fct_daily_weather
+    columns:
+      - name: weather_date
+        tests:
+          - not_null

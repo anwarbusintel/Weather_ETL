@@ -1,0 +1,12 @@
+name: weather_etl
+version: '1.0.0'
+config-version: 2
+profile: weather_etl
+model-paths: ["models"]
+seed-paths: ["seeds"]
+models:
+  weather_etl:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

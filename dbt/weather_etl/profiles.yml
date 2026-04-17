@@ -1,0 +1,12 @@
+weather_etl:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: weather_user
+      password: weather_pass
+      port: 5432
+      dbname: weather_db
+      schema: analytics
+      threads: 1
