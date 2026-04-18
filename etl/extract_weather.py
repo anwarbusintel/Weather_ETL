@@ -1,6 +1,5 @@
 import json
 from datetime import datetime
-from pathlib import Path
 
 import requests
 
@@ -35,7 +34,7 @@ def get_coordinates(city_name: str, country_code: str) -> dict:
     return results[0]
 
 
-def extract_weather() -> Path:
+def extract_weather() -> str:
     geo = get_coordinates(CITY_NAME, COUNTRY_CODE)
     lat = geo["latitude"]
     lon = geo["longitude"]
@@ -74,8 +73,8 @@ def extract_weather() -> Path:
         json.dump(output, f, indent=2)
 
     print(f"Saved raw file to {file_path}")
-    return file_path
+    return str(file_path)
 
 
 if __name__ == "__main__":
-    extract_weather()
+    extract_weather() 

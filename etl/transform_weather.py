@@ -13,7 +13,7 @@ def get_latest_raw_file() -> Path:
     return files[-1]
 
 
-def transform_weather() -> Path:
+def transform_weather() -> str:
     raw_file = get_latest_raw_file()
     with open(raw_file, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -49,7 +49,7 @@ def transform_weather() -> Path:
     output_file = PROCESSED_DIR / "weather_daily_clean.csv"
     df.to_csv(output_file, index=False)
     print(f"Saved transformed file to {output_file}")
-    return output_file
+    return str(output_file)
 
 
 if __name__ == "__main__":

@@ -7,8 +7,6 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = BASE_DIR / "data" / "raw"
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
-RAW_DIR.mkdir(parents=True, exist_ok=True)
-PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 CITY_NAME = os.getenv("CITY_NAME", "Toronto")
 COUNTRY_CODE = os.getenv("COUNTRY_CODE", "CA")
